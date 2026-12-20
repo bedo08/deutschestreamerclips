@@ -106,7 +106,7 @@
     "duration": 511
   },
   {
-    "week": "2026-W51",
+    "week": "2026-W51-ersetzt",
     "date": "2026-12-20",
     "youtube_id": "cfM7LAYaEo0",
     "clips": [
@@ -125,6 +125,30 @@
       "https://www.twitch.tv/xrohat/clip/AnimatedBlatantPancakeTheThing-7QuUAPUmkZZvDtZV",
       "https://www.twitch.tv/xrohat/clip/PoisedPiliableBeaverNotATK-B5b2I6CvAnkc7h3Z"
     ],
-    "duration": 437
+    "duration": 437,
+    "replaced_by": "f_iNSo9mfS4",
+    "privat_seit": "2026-12-20"
+  },
+  {
+    "week": "2026-W51",
+    "date": "2026-12-20",
+    "youtube_id": "f_iNSo9mfS4",
+    "clips": [
+      "https://www.twitch.tv/mertabimula/clip/RudeTenaciousDumplingsTinyFace-TtnXWH0jE7kX-5zx",
+      "https://www.twitch.tv/mertabimula/clip/PuzzledOptimisticNarwhalCurseLit-UAoKRA2e6G6Ji6YJ",
+      "https://www.twitch.tv/xrohat/clip/CrackyPoliteWeaselKippa-KxPqzcb64W42Djx1",
+      "https://www.twitch.tv/coachlim/clip/CuriousIronicTurtleOSsloth-qbavhc7Zli_vYprt",
+      "https://www.twitch.tv/xrohat/clip/KindSuspiciousRaisinOSfrog-w2HTHi-g-5YDuOfy",
+      "https://www.twitch.tv/xrohat/clip/SincereWrongCatNinjaGrumpy-oPVncrsQdPexw2u3",
+      "https://www.twitch.tv/mertabimula/clip/PatientImportantPangolinOSkomodo-AkaQGuv98MyfNA1W",
+      "https://www.twitch.tv/xrohat/clip/DeterminedEnticingEaglePipeHype-znCVQopfb8yV6Af9",
+      "https://www.twitch.tv/mertabimula/clip/PlainFilthyButterflyBatChest-FbpTQcoobL5XYAmz",
+      "https://www.twitch.tv/coachlim/clip/ProductiveManlyBorkHoneyBadger-t1fNiSEGz4z3tU9M",
+      "https://www.twitch.tv/xrohat/clip/FurtiveViscousGaragePermaSmug-_qvFzsGX2Ya7D7Wh",
+      "https://www.twitch.tv/xrohat/clip/AnimatedBlatantPancakeTheThing-7QuUAPUmkZZvDtZV",
+      "https://www.twitch.tv/xrohat/clip/PoisedPiliableBeaverNotATK-B5b2I6CvAnkc7h3Z"
+    ],
+    "duration": 392,
+    "note": "Neubau ohne KZ-Clip, lokal von Asta"
   }
 ]
