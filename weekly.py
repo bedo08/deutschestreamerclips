@@ -69,7 +69,9 @@ def probe(path):
 
 def pick(posted, today):
     since = (today - timedelta(days=6)).strftime("%Y-%m-%d")   # 7 Tage inkl. heute
-    week = [p for p in posted if p.get("date", "") >= since and p.get("url")]
+    # gesperrte Clips (Sperrliste, nachtraeglich privat gestellt) nie ins Langvideo
+    week = [p for p in posted if p.get("date", "") >= since and p.get("url")
+            and not p.get("blocked")]
     return sorted(week, key=lambda p: -int(p.get("views", 0)))
 
 

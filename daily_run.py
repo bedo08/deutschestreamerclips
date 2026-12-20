@@ -23,6 +23,7 @@ import sys
 import traceback
 from pathlib import Path
 
+import blocklist
 import detect_cam
 import subtitles
 import titles
@@ -34,6 +35,7 @@ WORK = HERE / "work"
 FONTS = HERE / "fonts"
 W, H = 1080, 1920
 YTDLP = [sys.executable, "-m", "yt_dlp"]
+SPARES = 3
 
 
 def load_posted():
@@ -74,7 +76,8 @@ def pick(posted, want):
         for login in CFG["streamers"]:
             pool += [c for c in list_clips(login, rng)
                      if c["url"] not in done and c["views"] >= CFG["min_views"]
-                     and c["duration"] >= CFG["min_duration"]]
+                     and c["duration"] >= CFG["min_duration"]
+                     and not blocklist.hit(c["title"])]
         for c in sorted(pool, key=lambda c: -c["views"]):
             if len(chosen) >= want:
                 return chosen
@@ -161,8 +164,10 @@ def main():
         return
     if dry:
         want = CFG["clips_per_day"]
-    clips = pick(posted, want)
-    print(f"{len(clips)} Clips ausgewaehlt:", flush=True)
+    # Ersatz-Clips (2026-12-20): faellt einer durch die Sperrliste, rueckt der
+    # naechste nach, damit der Tag trotzdem voll wird.
+    clips = pick(posted, want + SPARES)
+    print(f"{len(clips)} Clips ausgewaehlt (davon bis zu {SPARES} Ersatz):", flush=True)
     for c in clips:
         print(f"  {c['views']:>6} Aufrufe  {c['login']}: {c['title']}", flush=True)
     if not clips:
@@ -183,6 +188,8 @@ def main():
 
     ok = 0
     for i, c in enumerate(clips):
+        if ok >= want:
+            break
         slug = c["url"].rstrip("/").rsplit("/", 1)[-1][:60]
         try:
             src = WORK / f"{slug}_src.mp4"
@@ -195,6 +202,17 @@ def main():
             name = CFG["streamers"][c["login"]]
             yt_title, how = titles.make_title(words, audio, c["title"], name)
             print(f"    Titel ({how}): {yt_title}", flush=True)
+            bad = blocklist.hit(c["title"], yt_title, " ".join(w.word for w in words))
+            if bad:
+                print(f"    GESPERRT (Wort '{bad}'), wird nicht hochgeladen", flush=True)
+                gh_notice(f"Clip {c['login']} gesperrt, Wort '{bad}'")
+                if not dry:
+                    # ohne "date": zaehlt nicht als Upload, kommt nie ins Wochenvideo
+                    posted.append({"url": c["url"], "login": c["login"], "title": c["title"],
+                                   "blocked": bad, "checked": today})
+                    save_posted(posted)
+                src.unlink(missing_ok=True)
+                continue
             out = WORK / f"{slug}.mp4"
             render(src, out, cam, words)
             if dry:
