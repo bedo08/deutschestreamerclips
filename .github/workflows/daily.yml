@@ -1,14 +1,16 @@
 name: Taeglicher Clip-Upload (Deutschestreamerclips)
 
 on:
-  schedule:
-    # 16:13 UTC (17:13 Uhr Oesterreich im Winter): nachmittags sind die Clips
-    # vom Vorabend-Stream da. Krumme Minute, weil volle Stunden bei GitHub
-    # oft verzoegert oder verschluckt werden.
-    - cron: "13 16 * * *"
-    # Absicherung (2026-11-08): GitHub verschluckt geplante Starts ab und zu.
-    # Der zweite Start holt nur nach, was heute noch fehlt (Tagessperre in daily_run.py).
-    - cron: "43 20 * * *"
+  # AUSGESCHALTET am 2026-12-27 (Wunsch von Boss): keine taeglichen Clips mehr.
+  # Zum Wiedereinschalten die folgenden Zeilen wieder einkommentieren.
+  # schedule:
+  #   # 16:13 UTC (17:13 Uhr Oesterreich im Winter): nachmittags sind die Clips
+  #   # vom Vorabend-Stream da. Krumme Minute, weil volle Stunden bei GitHub
+  #   # oft verzoegert oder verschluckt werden.
+  #   - cron: "13 16 * * *"
+  #   # Absicherung (2026-11-08): GitHub verschluckt geplante Starts ab und zu.
+  #   # Der zweite Start holt nur nach, was heute noch fehlt (Tagessperre in daily_run.py).
+  #   - cron: "43 20 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -20,6 +22,9 @@ concurrency:
 
 jobs:
   run:
+    # Sperre (2026-12-27): auch Starts von aussen (taeglich 09:00 und 13:30 UTC) laden nichts mehr hoch.
+    # Zum Wiedereinschalten diese if-Zeile loeschen.
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:

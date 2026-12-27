@@ -32,7 +32,8 @@ HERE = Path(__file__).resolve().parent
 STATS = HERE / "stats.json"
 CHANNELS = [
     {"name": "Auto Fakten Exklusiv", "id": "UCXwa75j39kDjz6In3zrPV3A", "per_day": 4},
-    {"name": "Deutschestreamerclips", "id": "UCEY6LjhCRhcyY6a34SHnNoA", "per_day": 2},
+    # Deutschestreamerclips ist seit 2026-12-27 ausgeschaltet
+    #{"name": "Deutschestreamerclips", "id": "UCEY6LjhCRhcyY6a34SHnNoA", "per_day": 2},
 ]
 REPO = "bedo08/deutschestreamerclips"
 
@@ -147,7 +148,8 @@ def build_report():
                          f" ({fmt(best[2])} Aufrufe)")
         blocks.append("\n".join(lines))
 
-    problems += run_problems(today)
+    if any(c["name"] == "Deutschestreamerclips" for c in CHANNELS):
+        problems += run_problems(today)
     if stats is None:
         problems.append("Abos und Aufrufe nicht abrufbar (Schlüssel fehlt oder ungültig)")
 
